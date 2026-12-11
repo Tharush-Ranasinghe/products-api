@@ -21,9 +21,14 @@ public class PhysicalProduct extends Product implements Discountable{
     public String getSummary() { return "Physical: " + getName() + " | Weight: " + weightKG + "kg";}
 
     @Override
-    public void applyDiscount(double rate){
-        double cappedRate = Math.min(rate, 0.20);
-        this.discountedPrice = getPrice() * (1-cappedRate);
+    public void applyDiscount(double rate) {
+
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException(
+                    "Discount must be between 0 and 20%");
+        }
+
+        this.discountedPrice = getPrice() * (1 - rate);
     }
 
     @Override
